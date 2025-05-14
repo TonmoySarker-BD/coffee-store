@@ -28,6 +28,7 @@ const AddCoffee = () => {
                       });
 
                     //   form.reset()
+                    form.reset();
                 }
             })
     }

@@ -12,6 +12,9 @@ export const router = createBrowserRouter([
         children: [
             {
                 index: true,
+                loader: () => fetch('http://localhost:3000/coffees'),
+                hydrateFallbackElement: <span className="loading loading-bars loading-xl"></span>,
+
                 Component: Home
             },
             {
@@ -20,7 +23,9 @@ export const router = createBrowserRouter([
             },
             {
                 path: "/update-coffee",
-                Component: UpdateCoffee
+                loader: ({ params }) => fetch(`http://localhost:3000/coffees/${params.id}`),
+                Component: UpdateCoffee,
+                hydrateFallbackElement: <span className="loading loading-bars loading-xl"></span>,
             },
         ]
     },
